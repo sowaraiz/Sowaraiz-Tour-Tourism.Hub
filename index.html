@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز سواريز للسفر والسياحة | Sowaraiz Tour & Tourism Hub</title>
+<meta name="description" content="مركز سواريز للسفر والسياحة: باقات الإجازات والأعمال والاستشفاء الروحي والسفاري والرحلات البحرية.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--navy:#0a0f33;--navy2:#141b52;--blue:#2c5be8;--sky:#8fdcff;--sky2:#d9f3ff;--gold:#dca620;--orange:#f58a2a;--ink:#0d1240}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Cairo',sans-serif;color:var(--ink);background:#f4fbff}
+/* التدرج من السماوي الفاتح إلى لون خلفية اللوجو */
+.sky-to-navy{background:linear-gradient(180deg,var(--sky2) 0%,var(--sky) 18%,#4d8bea 52%,var(--navy2) 82%,var(--navy) 100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-weight:700;border-radius:999px;padding:.7rem 1.5rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:linear-gradient(90deg,var(--orange),var(--gold));color:var(--navy);box-shadow:0 8px 22px rgba(245,138,42,.35)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.px{background-attachment:fixed;background-size:cover;background-position:center}
+@media(max-width:900px){.px{background-attachment:scroll}}
+header{background:rgba(10,15,51,.92);backdrop-filter:blur(8px)}
+.hero{min-height:100vh;position:relative;overflow:hidden;color:#fff;
+ background:linear-gradient(180deg,rgba(10,15,51,.35),rgba(10,15,51,.55) 60%,rgba(10,15,51,.96)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=70') center/cover fixed,linear-gradient(180deg,var(--sky),#2c5be8 55%,var(--navy))}
+.compass{position:absolute;inset-inline-start:-90px;bottom:-90px;width:420px;opacity:.16;will-change:transform}
+.swoosh{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--blue),#8b5cf6,var(--orange),var(--gold));width:150px;margin-top:.6rem}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(10,15,51,.12);display:flex;flex-direction:column}
+.card .ph{height:190px;position:relative;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:.8rem}
+.card .tag{background:rgba(10,15,51,.82);color:#fff;font-size:.8rem;border-radius:99px;padding:.2rem .8rem}
+.price{color:var(--blue);font-weight:900;font-size:1.5rem}
+.feat{background:#fff;border-radius:16px;padding:1.4rem;display:flex;gap:1rem;box-shadow:0 6px 24px rgba(10,15,51,.08);border-inline-start:5px solid var(--gold)}
+.stats{background:linear-gradient(180deg,rgba(10,15,51,.88),rgba(20,27,82,.9)),url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=60') center/cover fixed,var(--navy2);color:#fff}
+.field{width:100%;border:1.5px solid #c9dcef;border-radius:12px;padding:.7rem .9rem;background:#fff;font-family:inherit}
+.book{background:linear-gradient(180deg,rgba(10,15,51,.9),rgba(10,15,51,.97)),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=60') center/cover fixed,var(--navy)}
+.hl{animation:hl 1.4s ease 1}
+@keyframes hl{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 6px rgba(220,166,32,.7)}}
+/* المساعد */
+#bot-btn{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;width:68px;height:68px;border-radius:50%;border:3px solid var(--gold);padding:0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;background:#fff}
+#bot-btn img{width:100%;height:100%;object-fit:cover}
+#bot{position:fixed;bottom:96px;inset-inline-start:18px;z-index:60;width:min(380px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+#bot.open{display:flex}
+#msgs{flex:1;overflow-y:auto;padding:.9rem;background:#eef7ff;display:flex;flex-direction:column;gap:.55rem}
+.m{max-width:86%;padding:.55rem .85rem;border-radius:14px;font-size:.92rem;line-height:1.7;white-space:pre-line}
+.m.b{background:#fff;align-self:flex-start;border:1px solid #d5e6f6}
+.m.u{background:var(--blue);color:#fff;align-self:flex-end}
+.chip{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:99px;padding:.25rem .8rem;font-size:.82rem;cursor:pointer;font-family:inherit}
+.chip:hover{background:var(--blue);color:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hl{animation:none}.compass{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="fixed top-0 inset-x-0 z-50 text-white">
+ <div class="max-w-6xl mx-auto px-4 h-[68px] flex items-center justify-between gap-3">
+  <a href="#top" class="flex items-center"><img src="logo.png" alt="شعار مركز سواريز للسفر والسياحة" class="h-12 w-auto rounded-md"></a>
+  <nav class="hidden md:flex gap-6 text-sm font-semibold">
+   <a href="#packages" class="hover:text-[#8fdcff]">الباقات</a>
+   <a href="#why" class="hover:text-[#8fdcff]">لماذا سواريز</a>
+   <a href="#reviews" class="hover:text-[#8fdcff]">آراء المسافرين</a>
+   <a href="#contact" class="hover:text-[#8fdcff]">تواصل معنا</a>
+  </nav>
+  <a href="#booking" class="btn btn-main text-sm !py-2">احجز رحلتك</a>
+ </div>
+</header>
+
+<main id="top">
+ <section class="hero flex items-center">
+  <svg class="compass" id="compass" viewBox="0 0 100 100" fill="none" stroke="#dca620" stroke-width="1.2" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38" stroke-width=".5"/><path d="M50 6l7 37 37 7-37 7-7 37-7-37-37-7 37-7z" fill="#dca620" fill-opacity=".5"/></svg>
+  <div class="max-w-6xl mx-auto px-4 pt-28 pb-20 relative z-10">
+   <p class="inline-block bg-white/15 rounded-full px-4 py-1 text-sm mb-5">مركز سواريز للسفر والسياحة · آفاقك بين يديك</p>
+   <h1 class="text-4xl md:text-6xl font-black leading-[1.35] max-w-3xl">اكتشف أجمل وجهات العالم<br>برحلات مصممة على مقاسك</h1>
+   <div class="swoosh"></div>
+   <p class="mt-6 text-lg max-w-xl text-white/90">خمس باقات تغطي الإجازات والأعمال والاستشفاء الروحي والسفاري والرحلات البحرية، بتنظيم كامل من الحجز حتى العودة.</p>
+   <div class="mt-8 flex flex-wrap gap-3">
+    <a href="#packages" class="btn btn-main">استعرض العروض</a>
+    <a href="#booking" class="btn btn-ghost">احجز رحلتك</a>
+   </div>
+  </div>
+ </section>
+
+ <section id="packages" class="sky-to-navy py-20">
+  <div class="max-w-6xl mx-auto px-4">
+   <h2 class="text-3xl md:text-4xl font-black text-center text-[#0a0f33]">باقاتنا السياحية</h2>
+   <p class="text-center mt-2 mb-10 text-[#0a0f33]/80">اختر الباقة التي تناسب رحلتك، والأسعار تبدأ من الحد الأدنى للفرد</p>
+   <div id="cards" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+ </section>
+
+ <section id="why" class="py-20 bg-[#f4fbff]">
+  <div class="max-w-6xl mx-auto px-4">
+   <h2 class="text-3xl font-black text-center">لماذا تسافر معنا؟</h2>
+   <div class="grid gap-5 md:grid-cols-2 mt-10">
+    <div class="feat"><span class="text-3xl">🧭</span><div><h3 class="font-bold text-lg">برامج مصممة لك</h3><p class="text-slate-600">نعدّل البرنامج حسب ميزانيتك ووقتك وعدد المسافرين.</p></div></div>
+    <div class="feat"><span class="text-3xl">🛡️</span><div><h3 class="font-bold text-lg">أسعار واضحة</h3><p class="text-slate-600">كل ما تشمله الباقة مكتوب قبل الحجز، دون رسوم مفاجئة.</p></div></div>
+    <div class="feat"><span class="text-3xl">💬</span><div><h3 class="font-bold text-lg">دعم عبر واتساب</h3><p class="text-slate-600">فريقنا يرد على استفساراتك قبل الرحلة وأثناءها.</p></div></div>
+    <div class="feat"><span class="text-3xl">✈️</span><div><h3 class="font-bold text-lg">تنظيم شامل</h3><p class="text-slate-600">تذاكر وإقامة وتنقلات وزيارات ضمن خطة واحدة.</p></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="stats px py-16">
+  <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+   <div><div class="text-4xl font-black text-[#dca620]" data-n="5">0</div><p>باقات سياحية</p></div>
+   <div><div class="text-4xl font-black text-[#dca620]" data-n="40" data-plus>0</div><p>وجهة متاحة</p></div>
+   <div><div class="text-4xl font-black text-[#dca620]" data-n="1000" data-plus>0</div><p>مسافر سعيد</p></div>
+   <div><div class="text-4xl font-black text-[#dca620]" data-n="24" data-suffix="/7">0</div><p>دعم متواصل</p></div>
+  </div>
+ </section>
+
+ <section id="reviews" class="py-20 bg-[#fff8ea]">
+  <div class="max-w-6xl mx-auto px-4">
+   <h2 class="text-3xl font-black text-center">آراء المسافرين</h2>
+   <div class="grid gap-6 md:grid-cols-3 mt-10">
+    <figure class="card p-6"><div class="text-[#dca620]">★★★★★</div><blockquote class="my-3">رحلة السفاري كانت منظمة بدقة، والمرشد كان متعاونًا طوال الوقت.</blockquote><figcaption class="font-bold">أحمد م. · باقة السفاري</figcaption></figure>
+    <figure class="card p-6"><div class="text-[#dca620]">★★★★★</div><blockquote class="my-3">حجزنا إجازة العائلة بسهولة، والرد على واتساب كان سريعًا.</blockquote><figcaption class="font-bold">سارة ع. · باقة الإجازات</figcaption></figure>
+    <figure class="card p-6"><div class="text-[#dca620]">★★★★★</div><blockquote class="my-3">رتّبوا لنا رحلة عمل كاملة في أيام قليلة دون أي تعقيد.</blockquote><figcaption class="font-bold">خالد ح. · باقة الأعمال</figcaption></figure>
+   </div>
+   <p class="text-center text-xs text-slate-500 mt-4">آراء توضيحية، استبدلها بآراء عملائك الحقيقيين.</p>
+  </div>
+ </section>
+
+ <section id="booking" class="book px py-20 text-white">
+  <div class="max-w-2xl mx-auto px-4">
+   <h2 class="text-3xl font-black text-center">احجز رحلتك القادمة الآن</h2>
+   <p class="text-center mt-2 mb-8 text-white/80">املأ البيانات وسيصلك ردنا على واتساب</p>
+   <form id="bf" class="grid gap-4 bg-white text-[#0d1240] rounded-3xl p-6 md:p-8 shadow-2xl" novalidate>
+    <label>الاسم الكامل<input id="f-name" class="field mt-1" required autocomplete="name"></label>
+    <label>رقم الهاتف / واتساب<input id="f-phone" class="field mt-1" type="tel" required autocomplete="tel" dir="ltr" style="text-align:right"></label>
+    <label>الباقة<select id="f-pkg" class="field mt-1" required></select></label>
+    <div class="grid grid-cols-2 gap-4">
+     <label>تاريخ السفر<input id="f-date" class="field mt-1" type="date"></label>
+     <label>عدد المسافرين<input id="f-n" class="field mt-1" type="number" min="1" value="1"></label>
+    </div>
+    <label>ملاحظات<textarea id="f-note" class="field mt-1" rows="3"></textarea></label>
+    <p id="f-err" class="text-red-600 text-sm hidden" role="alert">اكتب الاسم ورقم الهاتف لإرسال الطلب.</p>
+    <button class="btn btn-main text-lg" type="submit">أرسل الطلب عبر واتساب</button>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer id="contact" class="bg-[#0a0f33] text-white pt-14 pb-8">
+ <div class="max-w-6xl mx-auto px-4 grid gap-10 md:grid-cols-3">
+  <div><img src="logo.png" alt="سواريز" class="h-20 w-auto rounded-md"><p class="mt-3 text-white/70 text-sm">مركز سواريز للسفر والسياحة. نصل بك إلى وجهتك بثقة.</p></div>
+  <div><h3 class="font-bold mb-3 text-[#dca620]">روابط سريعة</h3><ul class="space-y-2 text-white/80"><li><a href="#packages">الباقات</a></li><li><a href="#why">لماذا سواريز</a></li><li><a href="#reviews">آراء المسافرين</a></li><li><a href="#booking">احجز رحلتك</a></li></ul></div>
+  <div><h3 class="font-bold mb-3 text-[#dca620]">تواصل معنا</h3><ul class="space-y-2 text-white/80">
+   <li><a href="https://wa.me/201035853549" target="_blank" rel="noopener" dir="ltr">+20 103 585 3549</a> (واتساب)</li>
+   <li><a href="https://wa.me/249123248076" target="_blank" rel="noopener" dir="ltr">+249 123 248 076</a> (واتساب)</li>
+   <li><a href="mailto:Sowaraiz@gmail.com">Sowaraiz@gmail.com</a></li>
+   <li>مصر، الجيزة، حدائق الأهرام</li></ul></div>
+ </div>
+ <p class="text-center text-white/50 text-xs mt-10">© 2026 مركز سواريز للسفر والسياحة · Sowaraiz Tour &amp; Tourism Hub</p>
+</footer>
+
+<!-- المساعد الذكي -->
+<button id="bot-btn" aria-label="افتح المساعد الذكي"><img src="assistant.png" alt="المساعد الذكي"></button>
+<section id="bot" aria-label="المساعد الذكي">
+ <div class="flex items-center gap-3 p-3 bg-[#0a0f33] text-white"><img src="assistant.png" alt="" class="w-11 h-11 rounded-full object-cover border-2 border-[#dca620]"><div class="flex-1"><b>مساعد سواريز</b><div class="text-xs text-white/70">يساعدك في اختيار وجهتك</div></div><button id="bot-x" class="text-2xl px-2" aria-label="إغلاق">×</button></div>
+ <div id="msgs" aria-live="polite"></div>
+ <div id="chips" class="flex flex-wrap gap-2 px-3 py-2 border-t bg-white"></div>
+ <form id="bot-f" class="flex gap-2 p-3 border-t bg-white"><input id="bot-i" class="field !py-2" placeholder="اكتب سؤالك..." autocomplete="off"><button class="btn btn-main !px-4 !py-2">إرسال</button></form>
+</section>
+
+<script>
+/* ===== بيانات الباقات: عدّل الوجهات والمدد والأسعار هنا (قيم توضيحية) ===== */
+const WA = '201035853549';
+const PACKAGES = [
+ {id:'vacation', name:'باقة السفر والإجازات', dest:'تركيا · المالديف · دبي', days:'7 أيام / 6 ليالٍ', price:790, inc:['تذاكر الطيران','فندق 4 نجوم مع الإفطار','تنقلات ومرشد سياحي'], kw:'اجازه اجازات سفر شهر عسل شاطئ عائله ترفيه راحه', img:'photo-1506929562872-bb421503ef21', c:'#4d8bea,#8fdcff'},
+ {id:'business', name:'باقة الأعمال', dest:'دبي · إسطنبول · الرياض', days:'4 أيام / 3 ليالٍ', price:650, inc:['حجز الطيران والإقامة','تنسيق الاجتماعات والمعارض','سيارة خاصة وتأشيرة'], kw:'اعمال عمل شركات معرض مؤتمر مؤتمرات اجتماع تجاره', img:'photo-1512453979798-5ea266f8880c', c:'#141b52,#4d8bea'},
+ {id:'spiritual', name:'باقة الاستشفاء الروحي', dest:'سيوة · سانت كاترين · أسوان', days:'5 أيام / 4 ليالٍ', price:430, inc:['إقامة هادئة في الطبيعة','برنامج تأمل وراحة','وجبات صحية وتنقلات'], kw:'روحي استشفاء تأمل هدوء استجمام راحه نفسيه سكينه علاج', img:'photo-1564769625905-50e93615e769', c:'#2c5be8,#8fdcff'},
+ {id:'safari', name:'باقة السفاري', dest:'كينيا · تنزانيا · الصحراء البيضاء', days:'6 أيام / 5 ليالٍ', price:980, inc:['رحلات سفاري بسيارات مجهزة','مخيمات إقامة','مرشد متخصص'], kw:'سفاري غابه حيوانات مغامره صحراء تخييم كينيا تنزانيا', img:'photo-1516426122078-c23e76319801', c:'#dca620,#f58a2a'},
+ {id:'cruise', name:'باقة الرحلات البحرية', dest:'المتوسط · البحر الأحمر · النيل', days:'8 أيام / 7 ليالٍ', price:1150, inc:['كابينة على سفينة سياحية','وجبات كاملة وفعاليات','جولات في الموانئ'], kw:'بحريه كروز سفينه ابحار يخت نيل بحر', img:'photo-1548574505-5e239809ee19', c:'#0a0f33,#2c5be8'}
+];
+const $ = s => document.querySelector(s);
+const norm = t => t.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const wa = text => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+
+/* البطاقات والقائمة */
+$('#cards').innerHTML = PACKAGES.map(p => `
+ <article class="card">
+  <div class="ph" style="background-image:url('https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=800&q=70'),linear-gradient(135deg,${p.c})"><span class="tag">${p.days}</span></div>
+  <div class="p-5 flex flex-col gap-3 flex-1">
+   <h3 class="font-black text-xl">${p.name}</h3>
+   <p class="text-slate-600 text-sm">📍 ${p.dest}</p>
+   <ul class="text-sm space-y-1">${p.inc.map(i=>`<li>✓ ${i}</li>`).join('')}</ul>
+   <div class="mt-auto flex items-center justify-between pt-2"><span class="price">${p.price}$ <small class="text-xs text-slate-500 font-normal">للفرد</small></span>
+   <button class="btn btn-main !py-2 !px-4 text-sm" data-book="${p.id}">احجز رحلتي</button></div>
+  </div>
+ </article>`).join('');
+$('#f-pkg').innerHTML = '<option value="">اختر الباقة</option>' + PACKAGES.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+
+function bookPkg(id){
+ $('#f-pkg').value = id;
+ $('#booking').scrollIntoView({behavior:'smooth'});
+ const f = $('#bf'); f.classList.remove('hl'); void f.offsetWidth; f.classList.add('hl');
+ setTimeout(()=>$('#f-name').focus({preventScroll:true}),700);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-book]'); if(b) { bookPkg(b.dataset.book); $('#bot').classList.remove('open'); } });
+
+$('#bf').addEventListener('submit', e => {
+ e.preventDefault();
+ const name=$('#f-name').value.trim(), phone=$('#f-phone').value.trim();
+ if(!name||!phone){ $('#f-err').classList.remove('hidden'); return; }
+ $('#f-err').classList.add('hidden');
+ const p = PACKAGES.find(x=>x.id===$('#f-pkg').value);
+ const msg = `مرحبًا مركز سواريز، أرغب في حجز رحلة:\nالاسم: ${name}\nالهاتف: ${phone}\nالباقة: ${p?p.name:'لم أحدد بعد'}\nتاريخ السفر: ${$('#f-date').value||'غير محدد'}\nعدد المسافرين: ${$('#f-n').value}\nملاحظات: ${$('#f-note').value||'-'}`;
+ window.open(wa(msg),'_blank','noopener');
+});
+
+/* Parallax: دوران البوصلة مع التمرير */
+const compass = $('#compass');
+addEventListener('scroll', () => { compass.style.transform = `rotate(${scrollY*0.12}deg) translateY(${scrollY*-0.1}px)`; }, {passive:true});
+
+/* عدّاد الأرقام */
+const io = new IntersectionObserver(es => es.forEach(en => {
+ if(!en.isIntersecting) return; io.unobserve(en.target);
+ const el=en.target, to=+el.dataset.n, plus=el.hasAttribute('data-plus'), suf=el.dataset.suffix||''; let v=0;
+ const t=setInterval(()=>{ v+=Math.ceil(to/40); if(v>=to){v=to;clearInterval(t);} el.textContent=(plus?'+':'')+v.toLocaleString('en')+suf; },30);
+}), {threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+
+/* المساعد الذكي: يعتمد على بيانات الصفحة فقط */
+const msgs=$('#msgs'), chips=$('#chips'); let last=null, log=[];
+function say(t,who='b'){ const d=document.createElement('div'); d.className='m '+who; d.textContent=t; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d; }
+function actions(list){ const d=document.createElement('div'); d.className='flex flex-wrap gap-2'; list.forEach(([l,fn])=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=l; b.onclick=fn; d.appendChild(b); }); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; }
+function setChips(){ chips.innerHTML=''; [['أي باقة تناسبني؟','ساعدني اختار'],['الأسعار','الاسعار'],['طريقة الحجز','كيف احجز'],['التواصل','التواصل']].forEach(([l,q])=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=l; b.onclick=()=>ask(q,l); chips.appendChild(b); }); }
+function waHandoff(){ const ctx = log.length ? '\nاهتمامي: ' + log.slice(-3).join(' / ') : ''; return wa('مرحبًا مركز سواريز، أحتاج مساعدة في اختيار رحلة.' + (last?`\nالباقة: ${last.name}`:'') + ctx); }
+function showPkg(p){
+ last=p;
+ say(`${p.name}\n📍 ${p.dest}\n🗓 ${p.days}\n💰 تبدأ من ${p.price}$ للفرد\nتشمل: ${p.inc.join('، ')}.`);
+ actions([['احجز هذه الباقة',()=>bookPkg(p.id)],['تحدث مع فريقنا على واتساب',()=>window.open(waHandoff(),'_blank','noopener')]]);
+}
+function ask(q,label){
+ say(label||q,'u'); log.push(label||q);
+ const n=norm(q);
+ const hit = PACKAGES.map(p=>({p,s:p.kw.split(' ').filter(k=>n.includes(k)).length})).sort((a,b)=>b.s-a.s)[0];
+ setTimeout(()=>{
+  if(/اختار|تناسبني|انصحني|اقترح|ترشح|مساعده/.test(n) && !(hit&&hit.s)){
+   say('ما نوع الرحلة التي تفكر فيها؟'); actions(PACKAGES.map(p=>[p.name.replace('باقة ',''),()=>ask(p.name,p.name.replace('باقة ',''))])); return; }
+  if(hit && hit.s){ showPkg(hit.p); return; }
+  if(/سعر|اسعار|تكلف|كم|ميزانيه/.test(n)){ say('الأسعار تبدأ من الحد الأدنى للفرد:\n'+PACKAGES.map(p=>`• ${p.name}: ${p.price}$`).join('\n')); actions([['اطلب عرضًا مخصصًا',()=>window.open(waHandoff(),'_blank','noopener')]]); return; }
+  if(/حجز|احجز|اسجل/.test(n)){ say(last?`يمكنك حجز ${last.name} من النموذج، وسيُملأ اسم الباقة تلقائيًا.`:'اختر الباقة من القسم أعلاه أو من النموذج، وسنكمل معك عبر واتساب.'); actions([['اذهب لنموذج الحجز',()=>bookPkg(last?last.id:'')]]); return; }
+  if(/تواصل|رقم|واتس|اتصال|ايميل|بريد|عنوان|فين|اين|موقع/.test(n)){ say('واتساب: +20 103 585 3549 و +249 123 248 076\nالبريد: Sowaraiz@gmail.com\nالعنوان: مصر، الجيزة، حدائق الأهرام'); actions([['افتح واتساب',()=>window.open(waHandoff(),'_blank','noopener')]]); return; }
+  if(/باقات|عروض|خدمات|وجهات/.test(n)){ say('باقاتنا الخمس:'); actions(PACKAGES.map(p=>[p.name.replace('باقة ',''),()=>ask(p.name,p.name.replace('باقة ',''))])); return; }
+  if(/شكرا|مشكور/.test(n)){ say('على الرحب والسعة! أنا هنا إن احتجت شيئًا آخر.'); return; }
+  say('لا أملك هذه المعلومة في الصفحة، لكن فريقنا يجيبك مباشرة على واتساب.'); actions([['تحدث مع فريقنا',()=>window.open(waHandoff(),'_blank','noopener')]]);
+ },350);
+}
+$('#bot-f').addEventListener('submit',e=>{ e.preventDefault(); const v=$('#bot-i').value.trim(); if(v){ $('#bot-i').value=''; ask(v); } });
+function toggleBot(){ const b=$('#bot'); b.classList.toggle('open'); if(b.classList.contains('open') && !msgs.children.length){ say('مرحبًا بك في مركز سواريز! أخبرني بنوع رحلتك أو ميزانيتك وأرشح لك الباقة المناسبة.'); setChips(); } }
+$('#bot-btn').onclick=toggleBot; $('#bot-x').onclick=toggleBot;
+</script>
+</body>
+</html>
